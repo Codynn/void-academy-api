@@ -16,6 +16,9 @@ import { CoursesController } from './courses/courses.controller';
 import { LessonsController } from './courses/lessons.controller';
 import { FilesController } from './files/files.controller';
 import { HealthController } from './health.controller';
+import { CurriculumsController } from './curriculums/curriculums.controller';
+import { SubjectsController } from './subjects/subjects.controller';
+import { LevelsController } from './levels/levels.controller';
 
 @Module({
   imports: [
@@ -47,6 +50,9 @@ import { HealthController } from './health.controller';
     CoursesController,
     LessonsController,
     FilesController,
+    CurriculumsController,
+    SubjectsController,
+    LevelsController,
   ],
   providers: [
     AdminBootstrapService,

@@ -9,11 +9,14 @@ import { isUuid } from '../common/utils';
 
 /** Course JSON in the shape the admin panel expects. */
 export const courseJson = (c: Course, opts: { populateCategories?: boolean } = {}) => {
-  const { categories, createdBy, authorProfile, lessons, ...rest } = c as any;
+  const { categories, createdBy, authorProfile, lessons, subject, curriculum, level, ...rest } = c as any;
   return {
     ...rest,
     courseCategory: opts.populateCategories ? categories || [] : (categories || []).map((x: CourseCategory) => x.id),
     author: createdBy ? { id: createdBy.id, email: createdBy.email } : c.createdById,
+    subject: subject || null,
+    curriculum: curriculum || null,
+    level: level || null,
   };
 };
 
@@ -33,7 +36,7 @@ const toStringArray = (v: any, field: string) => {
 };
 
 const TEXT_FIELDS = [
-  'courseName', 'tagLine', 'courseDescription', 'requirement', 'language', 'difficulty',
+  'courseName', 'tagLine', 'courseDescription', 'requirement', 'difficulty',
   'duration', 'thumbnail', 'priceType', 'seoTitle', 'seoDescription',
 ] as const;
 const BOOL_FIELDS = ['hadDiscount', 'isFeatured', 'isCertified', 'foundationCourse', 'rewardedPremium', 'approved'] as const;
@@ -61,6 +64,9 @@ export const courseFieldsFromBody = (body: any): Partial<Course> => {
       .map((f: any) => ({ question: String(f.question ?? ''), answer: String(f.answer ?? '') }));
   }
   if (body.authorId !== undefined) out.authorId = body.authorId || null;
+  if (body.subjectId !== undefined) out.subjectId = body.subjectId || null;
+  if (body.curriculumId !== undefined) out.curriculumId = body.curriculumId || null;
+  if (body.levelId !== undefined) out.levelId = body.levelId || null;
   return out;
 };
 

@@ -14,6 +14,9 @@ import { Admin } from '../admins/admin.entity';
 import { Author } from '../authors/author.entity';
 import { CourseCategory } from '../categories/category.entity';
 import { Lesson } from './lesson.entity';
+import { Subject } from '../subjects/subject.entity';
+import { Curriculum } from '../curriculums/curriculum.entity';
+import { Level } from '../levels/level.entity';
 
 export type CourseFaq = { question: string; answer: string };
 
@@ -40,8 +43,26 @@ export class Course {
   @Column({ type: 'text', array: true, default: () => "'{}'" })
   skillsGained: string[];
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
-  language: string | null;
+  @Column({ type: 'uuid', nullable: true })
+  subjectId: string | null;
+
+  @ManyToOne(() => Subject, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'subjectId' })
+  subject: Subject | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  curriculumId: string | null;
+
+  @ManyToOne(() => Curriculum, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'curriculumId' })
+  curriculum: Curriculum | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  levelId: string | null;
+
+  @ManyToOne(() => Level, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'levelId' })
+  level: Level | null;
 
   @Column({ type: 'varchar', length: 50, nullable: true })
   difficulty: string | null;

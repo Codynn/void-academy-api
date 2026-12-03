@@ -281,6 +281,7 @@ export class LessonsController {
     return { success: true, message: 'chapter added!', data: chapter };
   }
 
+  @Public()
   @Get(':id/lesson/:lessonId/chapter')
   async listChapters(@Param('id') id: string, @Param('lessonId', ParseUUIDPipe) lessonId: string) {
     const lesson = await this.lesson(id, lessonId);
@@ -289,6 +290,7 @@ export class LessonsController {
     return chapters;
   }
 
+  @Public()
   @Get(':id/lesson/:lessonId/chapter/:chapterId')
   async oneChapter(
     @Param('id') id: string,
